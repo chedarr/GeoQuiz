@@ -54,6 +54,11 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
     val questions = listOf(
         QuizQuestion(
+            "Canberra is the capital of Australia.",
+            true
+        ),
+
+        QuizQuestion(
             "The Pacific Ocean is larger than the Atlantic Ocean.",
             true
         ),
@@ -83,6 +88,7 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
     val currentQuestionIndex = remember {
         mutableIntStateOf(0)
     }
+
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -141,7 +147,7 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                     }
 
                     Button(
-                        onClick = { },
+                        onClick = {},
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
@@ -154,7 +160,11 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Button(
-                    onClick = {currentQuestionIndex.intValue=(currentQuestionIndex.intValue + 1) % questions.size},
+                    onClick = {
+                        if (currentQuestionIndex.intValue < questions.lastIndex) {
+                            currentQuestionIndex.intValue++
+                        }
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
