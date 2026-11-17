@@ -154,14 +154,13 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                 Spacer(modifier = Modifier.height(32.dp))
 
                 Button(
-                    onClick = { },
+                    onClick = {currentQuestionIndex.intValue=(currentQuestionIndex.intValue + 1) % questions.size},
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = "Next ->",
                         fontSize = 18.sp
                     )
-
 
                 }
             }
