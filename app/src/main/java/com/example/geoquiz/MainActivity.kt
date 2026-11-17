@@ -20,6 +20,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -42,9 +44,45 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+data class QuizQuestion(
+    val text: String,
+    val correctAnswer: Boolean
+)
+
 @Composable
 fun GeoQuizScreen(modifier: Modifier = Modifier){
 
+    val questions = listOf(
+        QuizQuestion(
+            "The Pacific Ocean is larger than the Atlantic Ocean.",
+            true
+        ),
+
+        QuizQuestion(
+            "The Suez Canal connects the Red Sea and the Indian Ocean.",
+            false
+        ),
+
+        QuizQuestion(
+            "The source of the Nile River is in Egypt.",
+            false
+        ),
+
+        QuizQuestion(
+            "The Amazon River is the longest river in the Americas.",
+            true
+        ),
+
+        QuizQuestion(
+            "Lake Baikal is the world's oldest and deepest freshwater lake.",
+            true
+        )
+    )
+
+
+    val currentQuestionIndex = remember {
+        mutableIntStateOf(0)
+    }
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -77,8 +115,9 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
+
                 Text(
-                    text = "Canberra is the capital of Australia.",
+                    text = questions[currentQuestionIndex.intValue].text,
                     modifier = Modifier.offset(y = (-80).dp),
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Medium,
