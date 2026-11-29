@@ -145,43 +145,45 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
                 Spacer(modifier = Modifier.height(40.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Button(
-                        onClick = {
-                            if (!isAnswered.value){
-                                if (questions[currentQuestionIndex.intValue].correctAnswer){
-                                    score.intValue++
-                                }
-                                isAnswered.value = true
-                            }
-                        },
-
-                        modifier = Modifier.weight(1f),
+                if (!isAnswered.value) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        Text(
-                            text = "True",
-                            fontSize = 18.sp
-                        )
-                    }
-
-                    Button(
-                        onClick = {
-                            if (!isAnswered.value){
-                                if (!questions[currentQuestionIndex.intValue].correctAnswer){
-                                    score.intValue++
+                        Button(
+                            onClick = {
+                                if (!isAnswered.value){
+                                    if (questions[currentQuestionIndex.intValue].correctAnswer){
+                                        score.intValue++
+                                    }
+                                    isAnswered.value = true
                                 }
-                                isAnswered.value = true
-                            }
-                        },
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(
-                            text = "False",
-                            fontSize = 18.sp
-                        )
+                            },
+
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = "True",
+                                fontSize = 18.sp
+                            )
+                        }
+
+                        Button(
+                            onClick = {
+                                if (!isAnswered.value){
+                                    if (!questions[currentQuestionIndex.intValue].correctAnswer){
+                                        score.intValue++
+                                    }
+                                    isAnswered.value = true
+                                }
+                            },
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text(
+                                text = "False",
+                                fontSize = 18.sp
+                            )
+                        }
                     }
                 }
 
