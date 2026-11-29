@@ -106,7 +106,7 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
 
     Surface(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         color = Color.White
     ){
         Column(
