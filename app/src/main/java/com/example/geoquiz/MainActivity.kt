@@ -95,6 +95,9 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
         mutableStateOf(false)
     }
 
+    val isLastQuestionAnswered =
+        currentQuestionIndex.intValue == questions.lastIndex && isAnswered.value
+
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -189,21 +192,24 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                Button(
-                    onClick = {
-                        if (currentQuestionIndex.intValue < questions.lastIndex) {
-                            currentQuestionIndex.intValue++
-                            isAnswered.value = false
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(
-                        text = "Next ->",
-                        fontSize = 18.sp
-                    )
+                if (!isLastQuestionAnswered){
+                    Button(
+                        onClick = {
+                            if (currentQuestionIndex.intValue < questions.lastIndex) {
+                                currentQuestionIndex.intValue++
+                                isAnswered.value = false
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = "Next ->",
+                            fontSize = 18.sp
+                        )
 
+                    }
                 }
+                
             }
 
         }
