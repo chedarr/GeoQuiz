@@ -21,6 +21,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.geoquiz.ui.theme.GeoQuizTheme
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -57,27 +59,22 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
             "Canberra is the capital of Australia.",
             true
         ),
-
         QuizQuestion(
             "The Pacific Ocean is larger than the Atlantic Ocean.",
             true
         ),
-
         QuizQuestion(
             "The Suez Canal connects the Red Sea and the Indian Ocean.",
             false
         ),
-
         QuizQuestion(
             "The source of the Nile River is in Egypt.",
             false
         ),
-
         QuizQuestion(
             "The Amazon River is the longest river in the Americas.",
             true
         ),
-
         QuizQuestion(
             "Lake Baikal is the world's oldest and deepest freshwater lake.",
             true
@@ -87,6 +84,15 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
     val currentQuestionIndex = remember {
         mutableIntStateOf(0)
+    }
+
+    //количество правильных ответов
+    val score = remember{
+        mutableIntStateOf(0)
+    }
+
+    val isAnswered = remember {
+        mutableStateOf(false)
     }
 
 
@@ -132,12 +138,27 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
                 Spacer(modifier = Modifier.height(40.dp))
 
+                Text(
+                    text = "Счёт: ${score.intValue} | Ответ дан: ${isAnswered.value}",
+                    fontSize = 16.sp
+                )
+
+                Spacer(modifier = Modifier.height(40.dp))
+
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Button(
-                        onClick = { },
+                        onClick = {
+                            if (!isAnswered.value){
+                                if (questions[currentQuestionIndex.intValue].correctAnswer){
+                                    score.intValue++
+                                }
+                                isAnswered.value = true
+                            }
+                        },
+
                         modifier = Modifier.weight(1f),
                     ) {
                         Text(
@@ -147,7 +168,14 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                     }
 
                     Button(
-                        onClick = {},
+                        onClick = {
+                            if (!isAnswered.value){
+                                if (!questions[currentQuestionIndex.intValue].correctAnswer){
+                                    score.intValue++
+                                }
+                                isAnswered.value = true
+                            }
+                        },
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
@@ -163,6 +191,7 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                     onClick = {
                         if (currentQuestionIndex.intValue < questions.lastIndex) {
                             currentQuestionIndex.intValue++
+                            isAnswered.value = false
                         }
                     },
                     modifier = Modifier.fillMaxWidth()
