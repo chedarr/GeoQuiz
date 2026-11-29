@@ -15,10 +15,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -56,27 +58,27 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
     val questions = listOf(
         QuizQuestion(
-            "Canberra is the capital of Australia.",
+            "(1/6) Canberra is the capital of Australia.",
             true
         ),
         QuizQuestion(
-            "The Pacific Ocean is larger than the Atlantic Ocean.",
+            "(2/6) The Pacific Ocean is larger than the Atlantic Ocean.",
             true
         ),
         QuizQuestion(
-            "The Suez Canal connects the Red Sea and the Indian Ocean.",
+            "(3/6) The Suez Canal connects the Red Sea and the Indian Ocean.",
             false
         ),
         QuizQuestion(
-            "The source of the Nile River is in Egypt.",
+            "(4/6) The source of the Nile River is in Egypt.",
             false
         ),
         QuizQuestion(
-            "The Amazon River is the longest river in the Americas.",
+            "(5/6) The Amazon River is the longest river in the Americas.",
             true
         ),
         QuizQuestion(
-            "Lake Baikal is the world's oldest and deepest freshwater lake.",
+            "(6/6) Lake Baikal is the world's oldest and deepest freshwater lake.",
             true
         )
     )
@@ -89,6 +91,10 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
     //количество правильных ответов
     val score = remember{
         mutableIntStateOf(0)
+    }
+
+    val showResult = remember {
+        mutableStateOf(false)
     }
 
     val isAnswered = remember {
@@ -141,13 +147,6 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
                 Spacer(modifier = Modifier.height(40.dp))
 
-                Text(
-                    text = "Счёт: ${score.intValue} | Ответ дан: ${isAnswered.value}",
-                    fontSize = 16.sp
-                )
-
-                Spacer(modifier = Modifier.height(40.dp))
-
                 if (!isAnswered.value) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -160,6 +159,10 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                                         score.intValue++
                                     }
                                     isAnswered.value = true
+
+                                    if (currentQuestionIndex.intValue == questions.lastIndex) {
+                                        showResult.value = true
+                                    }
                                 }
                             },
 
@@ -178,6 +181,10 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
                                         score.intValue++
                                     }
                                     isAnswered.value = true
+
+                                    if (currentQuestionIndex.intValue == questions.lastIndex) {
+                                        showResult.value = true
+                                    }
                                 }
                             },
                             modifier = Modifier.weight(1f)
@@ -214,7 +221,30 @@ fun GeoQuizScreen(modifier: Modifier = Modifier){
 
         }
     }
-
+    if (showResult.value) {
+        AlertDialog(
+            onDismissRequest = {
+                showResult.value = false
+            },
+            title = {
+                Text("Результат викторины")
+            },
+            text = {
+                Text(
+                    "Правильных ответов: ${score.intValue} из ${questions.size}"
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showResult.value = false
+                    }
+                ) {
+                    Text("ОК")
+                }
+            }
+        )
+    }
 }
 
 @Preview(showBackground = true)
